@@ -1,109 +1,111 @@
-# BookHunt
+<p align="center">
+  <img src=".github/assets/readme/hero.png" alt="Book Hunt — Find your next book for less. One search across campus listings and marketplace deals." width="760">
+</p>
 
-BookHunt is a web application designed to help college students find affordable textbooks for their courses by leveraging two external APIs: Google Books API and eBay Finding API. The app provides a seamless experience for users to search for books, compare prices, and participate in a local marketplace for used textbooks.
+Book Hunt is a price-comparison and campus marketplace app for textbooks. Search for a book once and see live eBay deals next to listings from students on your campus — with the real total, shipping included, before you commit.
 
-## Core Features
+Every screen is built with [**Lienzo**](https://lienzo.pinedo.cl), my own React + TypeScript design system. Book Hunt is where Lienzo stops being a component library and becomes a product.
 
-1. **Book Search and Identification:**
-   - Users can search for textbooks by title or ISBN.
-   - The app uses the Google Books API to fetch book details such as title, author, cover image, and publication information.
+[**Open the live app**](https://book-hunt-liard.vercel.app) · [**Explore Lienzo**](https://lienzo.pinedo.cl) · [**Lienzo on GitHub**](https://github.com/jppinedo/lienzo)
 
-2. **Price Comparison:**
-   - Once a book is identified, the app queries the eBay Finding API to retrieve a list of available listings for that book.
-   - Results are sorted by price (lowest to highest), allowing users to find the best deals on both new and used copies.
+---
 
-3. **Campus Swap Marketplace:**
-   - In addition to eBay listings, the app includes a local marketplace where students can buy and sell used textbooks.
-   - This feature is powered by Firebase, which handles user authentication and stores references to books posted by students.
+## One search, every edition
 
-## Technical Architecture
+Type a title — or paste an ISBN — and Book Hunt pulls the editions from the Google Books API. Pick the one you need and it goes hunting for deals.
 
-- **Frontend:** The `BookHunt` frontend is a React-based web application built with Vite. It serves as the user interface for the BookHunt platform, allowing users to search for books, compare prices, and manage their accounts. The frontend communicates with external APIs (Google Books API, eBay API) and a custom backend (`BookHuntServer`) to provide a seamless experience.
-- **Backend:** A Node Vercel simple backend to call eBay API for a token and searches; Google Books API calls are made directly from the client side.
-- **Data Storage:** Firebase is used to store user data (e.g., login information) and references to books posted in the Campus Swap marketplace.
+<p align="center">
+  <img src=".github/assets/readme/search-framed.png" alt="Searching for a book and picking an edition, on a phone" width="340">
+</p>
 
-The project is organized as follows:
+## Two marketplaces, one honest price
+
+Each book's deals page puts **Campus listings** (students selling their own copies) next to **live eBay results** from the eBay Browse API. Prices show the true total: item + shipping, with import charges called out instead of hidden. Seller feedback, Top Rated badges, star ratings, and the book's facts (author, ISBN, format, language) come straight from eBay's item data.
+
+<p align="center">
+  <img src=".github/assets/readme/deals-framed.png" alt="Deals page comparing campus listings and eBay offers, on a phone" width="340">
+</p>
+
+<p align="center">
+  <img src=".github/assets/readme/detail-framed.png" alt="Book detail with seller trust, shipping, and total, on a phone" width="340">
+</p>
+
+## Sell yours when you're done
+
+List a book in under a minute, edit or delete it anytime, and save books you're watching to your shelf. Accounts are real: Supabase Auth with row-level security, so your listings are yours.
+
+<p align="center">
+  <img src=".github/assets/readme/listings-mobile-framed.png" alt="My Listings, on a phone" width="340">
+</p>
+
+## Built with a design system — on purpose
+
+Book Hunt's interface is built entirely with Lienzo components and design tokens. Building a real product on top of the system is what keeps the system honest — every rough edge in the app is a rough edge in the library, and both get fixed.
+
+## How it works
+
+```
+┌────────────────────────────┐        ┌──────────────────────┐
+│  Book Hunt (React + Vite)  │───────▶│  Google Books API     │  editions, covers,
+│  Lienzo UI · Tailwind      │        └──────────────────────┘  ISBN lookup
+│                            │
+│                            │        ┌──────────────────────┐
+│                            │───────▶│  book-hunt-server     │  OAuth token cache,
+│                            │        │  (Express on Vercel)  │  eBay Browse API
+│                            │        └──────────────────────┘
+│                            │
+│                            │        ┌──────────────────────┐
+│                            └───────▶│  Supabase             │  Auth + Postgres,
+└────────────────────────────┘        │  row-level security   │  listings & saves
+                                      └──────────────────────┘
+```
+
+- **Front end** — React + Vite, React Router, infinite scroll for eBay results. Lienzo is vendored under `vendor/lienzo` until its first npm publish.
+- **Backend** — a small Express service ([book-hunt-back](https://github.com/jppinedo/book-hunt-back)) that keeps the eBay credentials server-side, caches the OAuth token, and proxies Browse API searches.
+- **Data** — Supabase Postgres with three tables (`profiles`, `listings`, `saved_books`) locked down with row-level security policies. Auth includes Cloudflare Turnstile CAPTCHA enforcement and a `delete_current_user()` database function for self-service account deletion.
+
+## Run it locally
+
+You need a recent Node.js (18+).
+
+```bash
+git clone https://github.com/jppinedo/BookHunt.git
+cd BookHunt
+npm install
+npm run dev   # http://localhost:5173
+```
+
+**No keys? No problem.** With no environment variables the app boots in a demo mode with mock data and a demo sign-in, so you can explore the whole UI in a minute.
+
+To run it connected, copy `.env.example` to `.env` and fill in:
+
+| Variable | What it is |
+|---|---|
+| `VITE_SUPABASE_URL` | Your Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase publishable (anon) key — safe in the browser; RLS protects the data |
+| `VITE_BACKEND_URL` | The book-hunt-server URL (eBay proxy) |
+| `VITE_TURNSTILE_SITE_KEY` | Cloudflare Turnstile site key (public) |
+
+The database schema — tables, signup trigger, RLS policies, and the account-deletion function — lives in the project repo under `supabase/schema.sql`.
+
+## Project structure
 
 ```
 src/
-├── assets/               # Static assets like images
-├── components/           # Reusable React components
-│   ├── custom/           # Custom components (e.g., BookCard, SearchInput)
-│   ├── pages/            # Page-level components (e.g., LoginPage, ProfilePage)
-├── services/             # API service files for external and backend communication
-├── state/                # Context providers for global state management
-├── utils/                # Utility functions (e.g., search-utils.js)
-├── App.jsx               # Main application component
-├── main.jsx              # Entry point for the React app
-├── index.css             # Global CSS styles
+├── assets/          # Logo and static assets
+├── components/
+│   ├── custom/      # BookCard, SearchInput, BreadcrumbNav, AppRail,
+│   │                # ShelveCaptcha, TurnstileWidget, Toasts, Modal…
+│   └── pages/       # Search, BookList (deals), BookSinglePage, Sell,
+│                    # SavedBooks, MyListings, Profile, Login, Registration
+├── services/        # GoogleAPI, EbayAPI, BookFirestore (Supabase data layer)
+├── state/           # AuthContext, SearchContext, AppContext
+└── utils/           # search-utils (dedupe, ISBN), credential-store, turnstile
+vendor/lienzo/       # The Lienzo design system, vendored
 ```
 
-## Key Libraries Used
+---
 
-- **React**: Core library for building the user interface.
-- **Vite**: Development server and build tool for fast development.
-- **Material-UI (MUI)**: For pre-styled React components and icons.
-- **Axios**: For making HTTP requests to APIs.
-- **Firebase**: For user authentication and data storage.
-- **React Router**: For client-side routing.
-- **React Infinite Scroll Component**: For implementing infinite scrolling in lists.
+Book Hunt was designed and built by **Juan Pablo Pinedo**, a software developer who's passionate about building UI — and who likes his interfaces the way he likes his books: well made, honestly priced, and easy to find.
 
-## API Integration
-
-1. **Google Books API:**
-   - URL: [https://www.googleapis.com/books/v1/volumes](https://www.googleapis.com/books/v1/volumes)
-   - Used to search for books by title or ISBN.
-   - Returns metadata such as title, author, and cover image.
-   - When a user clicks any of these results, they navigate to the results page with the query in the URL.
-
-2. **eBay Finding API:**
-   - URL: [https://api.ebay.com/buy/browse/v1/item_summary/search](https://api.ebay.com/buy/browse/v1/item_summary/search)
-   - Queried with the book title, ISBN, and all Google Books API data that narrows the retrieval of listings on eBay.
-   - Results include price, condition (new/used), seller rating, and a link to the eBay listing.
-
-3. **Firebase:**
-   - Handles user authentication (login/signup).
-   - Stores data for the Campus Swap feature, including book details and user contact information.
-
-## Setup Instructions
-### Prerequisites
-- **Node.js**: Version 14.x or higher. Download from [nodejs.org](https://nodejs.org/).
-- **npm**: Comes bundled with Node.js. Verify installation with `npm -v`.
-
-### Installation
-1. **Clone the Repository**:
-   ```
-   git clone https://github.com/jppinedo/BookHunt.git
-   cd BookHunt
-   ```
-
-2. **Install Dependencies**: Run the following command to install the required libraries:
-   ```
-   npm install
-   ```
-
-   Configure Environment Variables: Create a `.env` file in the root directory and add the necessary environment variables. Refer to the `.env` file for values like `VITE_BACKEND_URL` and `VITE_FIREBASE_APIKEY`.
-
-### Running the Project
-1. **Start the Development Server**: Use the following command to start the Vite development server:
-   ```
-   npm run dev
-   ```   
-   By default, the app will be available at `http://localhost:5173`.
-
-2. **Build for Production**: To create a production build, run:
-   ```
-   npm run build
-   ```
-3. ***Preview the Build***: To preview the production build locally:
-   ```
-   npm run preview
-   ```
-
-## API Services
-The `services` folder contains modules for interacting with external APIs and the backend:
-
-- `GoogleAPI.js`: Handles requests to the Google Books API.
-- `EbayAPI.js`: Communicates with the backend to fetch eBay data.
-- `BookFirestore.js`: Manages Firebase operations for user data and book listings.
-
+[**Try the live app →**](https://book-hunt-liard.vercel.app)
