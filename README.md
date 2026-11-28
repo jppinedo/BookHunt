@@ -12,11 +12,11 @@ Every screen is built with [**Lienzo**](https://lienzo.pinedo.cl), my own React 
 
 ## One search, every edition
 
+<img align="right" width="290" src=".github/assets/readme/search-framed.png" alt="Searching for a book and picking an edition, on a phone">
+
 Type a title — or paste an ISBN — and Book Hunt pulls the editions from the Google Books API. Pick the one you need and it goes hunting for deals.
 
-<p align="center">
-  <img src=".github/assets/readme/search-framed.png" alt="Searching for a book and picking an edition, on a phone" width="340">
-</p>
+<br clear="both">
 
 ## Two marketplaces, one honest price
 
@@ -28,11 +28,11 @@ Each book's deals page puts **Campus listings** (students selling their own copi
 
 ## Sell yours when you're done
 
+<img align="right" width="290" src=".github/assets/readme/listings-mobile-framed.png" alt="My Listings, on a phone">
+
 List a book in under a minute, edit or delete it anytime, and save books you're watching to your shelf. Accounts are real: Supabase Auth with row-level security, so your listings are yours.
 
-<p align="center">
-  <img src=".github/assets/readme/listings-mobile-framed.png" alt="My Listings, on a phone" width="340">
-</p>
+<br clear="both">
 
 ## Built with a design system — on purpose
 
