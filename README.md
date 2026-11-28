@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".github/assets/readme/hero.png" alt="Book Hunt — Find your next book for less. One search across campus listings and marketplace deals." width="760">
+  <img src=".github/assets/readme/hero.png" alt="Book Hunt — Find your next book for less. One search across campus listings and marketplace deals.">
 </p>
 
 Book Hunt is a price-comparison and campus marketplace app for textbooks. Search for a book once and see live eBay deals next to listings from students on your campus — with the real total, shipping included, before you commit.
@@ -23,11 +23,7 @@ Type a title — or paste an ISBN — and Book Hunt pulls the editions from the 
 Each book's deals page puts **Campus listings** (students selling their own copies) next to **live eBay results** from the eBay Browse API. Prices show the true total: item + shipping, with import charges called out instead of hidden. Seller feedback, Top Rated badges, star ratings, and the book's facts (author, ISBN, format, language) come straight from eBay's item data.
 
 <p align="center">
-  <img src=".github/assets/readme/deals-framed.png" alt="Deals page comparing campus listings and eBay offers, on a phone" width="340">
-</p>
-
-<p align="center">
-  <img src=".github/assets/readme/detail-framed.png" alt="Book detail with seller trust, shipping, and total, on a phone" width="340">
+<img src=".github/assets/readme/deals-framed.png" alt="Deals page comparing campus listings and eBay offers, on a phone" width="340"><img src=".github/assets/readme/detail-framed.png" alt="Book detail with seller trust, shipping, and total, on a phone" width="340">
 </p>
 
 ## Sell yours when you're done
