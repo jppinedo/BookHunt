@@ -8,17 +8,13 @@ Every screen is built with [**Lienzo**](https://lienzo.pinedo.cl), my own React 
 
 [**🌐 Open the live app**](https://book-hunt-liard.vercel.app) · [**🎨 Explore Lienzo**](https://lienzo.pinedo.cl) · [**💻 Lienzo on GitHub**](https://github.com/jppinedo/lienzo)
 
-<table border="0">
-  <tr>
-    <td width="310" valign="top">
-      <img src=".github/assets/readme/search-framed.png" alt="Searching for a book and picking an edition, on a phone" width="290">
-    </td>
-    <td valign="top">
-      <h2>One search, every edition</h2>
-      <p>Type a title — or paste an ISBN — and Book Hunt pulls the editions from the Google Books API. Pick the one you need and it goes hunting for deals.</p>
-    </td>
-  </tr>
-</table>
+## One search, every edition
+
+Type a title — or paste an ISBN — and Book Hunt pulls the editions from the Google Books API. Pick the one you need and it goes hunting for deals.
+
+<p align="center">
+  <img src=".github/assets/readme/search-monitor.png" alt="Searching for a book and picking an edition, on desktop" width="820">
+</p>
 
 ## Two marketplaces, one honest price
 
@@ -28,17 +24,13 @@ Each book's deals page puts **Campus listings** (students selling their own copi
 <img src=".github/assets/readme/deals-framed.png" alt="Deals page comparing campus listings and eBay offers, on a phone" width="340"><img src=".github/assets/readme/detail-framed.png" alt="Book detail with seller trust, shipping, and total, on a phone" width="340">
 </p>
 
-<table>
-  <tr>
-    <td valign="top">
-      <h2>Sell yours when you're done</h2>
-      <p>List a book in under a minute, edit or delete it anytime, and save books you're watching to your shelf. Accounts are real: Supabase Auth with row-level security, so your listings are yours.</p>
-    </td>
-    <td width="310" valign="top">
-      <img src=".github/assets/readme/listings-mobile-framed.png" alt="My Listings, on a phone" width="290">
-    </td>
-  </tr>
-</table>
+## Sell yours when you're done
+
+List a book in under a minute, edit or delete it anytime, and save books you're watching to your shelf. Accounts are real: Supabase Auth with row-level security, so your listings are yours.
+
+<p align="center">
+  <img src=".github/assets/readme/listings-monitor.png" alt="My Listings, on desktop" width="820">
+</p>
 
 ## Built with a design system — on purpose
 
@@ -117,7 +109,11 @@ vendor/lienzo/       # The Lienzo design system, vendored
 ---
 
 <p align="center">
-  <img src=".github/assets/readme/logo.png" alt="Book Hunt logo" width="72">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/bookhunt-lockup-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/readme/bookhunt-lockup-light.png">
+    <img alt="Book Hunt" src=".github/assets/readme/bookhunt-lockup-light.png" width="180">
+  </picture>
 </p>
 
 Book Hunt was designed and built by **Juan Pablo Pinedo**, a software developer who's passionate about building UI.
