@@ -8,16 +8,13 @@ Every screen is built with [**Lienzo**](https://lienzo.pinedo.cl), my own React 
 
 [**Open the live app**](https://book-hunt-liard.vercel.app) · [**Explore Lienzo**](https://lienzo.pinedo.cl) · [**Lienzo on GitHub**](https://github.com/jppinedo/lienzo)
 
----
-
-## One search, every edition
-
-<table>
+<table border="0">
   <tr>
     <td width="310" valign="top">
       <img src=".github/assets/readme/search-framed.png" alt="Searching for a book and picking an edition, on a phone" width="290">
     </td>
     <td valign="top">
+      <h2>One search, every edition</h2>
       <p>Type a title — or paste an ISBN — and Book Hunt pulls the editions from the Google Books API. Pick the one you need and it goes hunting for deals.</p>
     </td>
   </tr>
@@ -31,15 +28,14 @@ Each book's deals page puts **Campus listings** (students selling their own copi
 <img src=".github/assets/readme/deals-framed.png" alt="Deals page comparing campus listings and eBay offers, on a phone" width="340"><img src=".github/assets/readme/detail-framed.png" alt="Book detail with seller trust, shipping, and total, on a phone" width="340">
 </p>
 
-## Sell yours when you're done
-
 <table>
   <tr>
+    <td valign="top">
+      <h2>Sell yours when you're done</h2>
+      <p>List a book in under a minute, edit or delete it anytime, and save books you're watching to your shelf. Accounts are real: Supabase Auth with row-level security, so your listings are yours.</p>
+    </td>
     <td width="310" valign="top">
       <img src=".github/assets/readme/listings-mobile-framed.png" alt="My Listings, on a phone" width="290">
-    </td>
-    <td valign="top">
-      <p>List a book in under a minute, edit or delete it anytime, and save books you're watching to your shelf. Accounts are real: Supabase Auth with row-level security, so your listings are yours.</p>
     </td>
   </tr>
 </table>
@@ -112,6 +108,6 @@ vendor/lienzo/       # The Lienzo design system, vendored
 
 ---
 
-Book Hunt was designed and built by **Juan Pablo Pinedo**, a software developer who's passionate about building UI — and who likes his interfaces the way he likes his books: well made, honestly priced, and easy to find.
+Book Hunt was designed and built by **Juan Pablo Pinedo**, a software developer who's passionate about building UI.
 
 [**Try the live app →**](https://book-hunt-liard.vercel.app)
