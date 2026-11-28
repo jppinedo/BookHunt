@@ -6,7 +6,7 @@ Book Hunt is a price-comparison and campus marketplace app for textbooks. Search
 
 Every screen is built with [**Lienzo**](https://lienzo.pinedo.cl), my own React + TypeScript design system. Book Hunt is where Lienzo stops being a component library and becomes a product.
 
-[**Open the live app**](https://book-hunt-liard.vercel.app) · [**Explore Lienzo**](https://lienzo.pinedo.cl) · [**Lienzo on GitHub**](https://github.com/jppinedo/lienzo)
+[**🌐 Open the live app**](https://book-hunt-liard.vercel.app) · [**🎨 Explore Lienzo**](https://lienzo.pinedo.cl) · [**💻 Lienzo on GitHub**](https://github.com/jppinedo/lienzo)
 
 <table border="0">
   <tr>
@@ -41,6 +41,14 @@ Each book's deals page puts **Campus listings** (students selling their own copi
 </table>
 
 ## Built with a design system — on purpose
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/readme/lienzo-logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/readme/lienzo-logo-light.svg">
+    <img alt="Lienzo" src=".github/assets/readme/lienzo-logo-light.svg" height="40">
+  </picture>
+</p>
 
 Book Hunt's interface is built entirely with Lienzo components and design tokens. Building a real product on top of the system is what keeps the system honest — every rough edge in the app is a rough edge in the library, and both get fixed.
 
@@ -107,6 +115,10 @@ vendor/lienzo/       # The Lienzo design system, vendored
 ```
 
 ---
+
+<p align="center">
+  <img src=".github/assets/readme/logo.png" alt="Book Hunt logo" width="72">
+</p>
 
 Book Hunt was designed and built by **Juan Pablo Pinedo**, a software developer who's passionate about building UI.
 
