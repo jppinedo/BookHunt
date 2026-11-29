@@ -237,3 +237,25 @@ body {
   flex: 1 1 auto;
   padding-bottom: 4.5rem;
 }
+
+/* U35 — iOS Safari auto-zooms the page when a focused form control's
+   font-size is under 16px, and because the app is one single page
+   (in-memory routing), that zoom persists across every in-app
+   navigation: Juan signed in on his phone and landed on a home page
+   rendered ~8% too wide — hamburger and search pill cut at the
+   right edge, horizontal scrolling. The triggers are the fields
+   under 16px: Lienzo's Input renders its <input> at 15px and
+   CompactSearch at 14px (the big SearchInput pill is 16px and never
+   caused it). On sub-desktop widths every form control now renders
+   at 16px — indistinguishable inside the field, and the page never
+   zooms. The rule is deliberately UNLAYERED: Tailwind v4 puts its
+   text-* utilities in a cascade layer, and unlayered author styles
+   beat layered ones regardless of specificity, so this wins over
+   the utilities without !important. */
+@media (max-width: 1023px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
